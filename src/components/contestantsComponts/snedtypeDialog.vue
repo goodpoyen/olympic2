@@ -285,6 +285,7 @@
       </v-progress-circular>
     </v-overlay>
   </v-card>
+  <<<<<<< HEAD
   <v-card v-show="stepperPup">
     <v-card-text>
       <div
@@ -458,6 +459,13 @@
       </v-btn>
     </v-card-actions>
   </v-card>
+  =======
+  <email-stepper
+    v-show="stepperPup"
+    @closeStepper="closeStepper"
+    @getEmailContent="getEmailContent"
+  ></email-stepper>
+  >>>>>>> 6985f14 (add sent score email contact by step)
 </template>
 <style></style>
 
@@ -557,6 +565,9 @@ export default {
         } else {
           await this.sendAllMail("score");
         }
+        // await this.sendAllMail("score");
+      } else if (this.mailType === "testScore") {
+        this.$emit("sendTestMail", "");
       }
     },
 
