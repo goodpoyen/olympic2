@@ -270,7 +270,6 @@
       </v-progress-circular>
     </v-overlay>
   </v-card>
-  <<<<<<< HEAD
   <v-card v-show="stepperPup">
     <v-card-text>
       <div class="text-subtitle-1 font-weight-bold text-grey-darken-3 mb-2">
@@ -311,13 +310,6 @@
       </v-btn>
     </v-card-actions>
   </v-card>
-  =======
-  <email-stepper
-    v-show="stepperPup"
-    @closeStepper="closeStepper"
-    @getEmailContent="getEmailContent"
-  ></email-stepper>
-  >>>>>>> 6985f14 (add sent score email contact by step)
 </template>
 <style></style>
 
@@ -339,10 +331,7 @@ export default {
     stepperPup: false,
     mailTypePup: true,
     emailPayload: { subject: "", content: "" },
-<<<<<<< HEAD
     stepperHeight: "100%",
-=======
->>>>>>> 6985f14 (add sent score email contact by step)
   }),
 
   props: {
@@ -365,7 +354,6 @@ export default {
     sendType: "",
   },
 
-<<<<<<< HEAD
   emits: [
     "getEmailContent",
     "close",
@@ -377,8 +365,6 @@ export default {
     "confirmTestMail",
   ],
 
-=======
->>>>>>> 6985f14 (add sent score email contact by step)
   components: { emailStepper },
 
   watch: {},
@@ -400,12 +386,6 @@ export default {
         } else {
           await this.sendAllMail("score");
         }
-<<<<<<< HEAD
-=======
-        // await this.sendAllMail("score");
-      } else if (this.mailType === "testScore") {
-        this.$emit("sendTestMail", "");
->>>>>>> 6985f14 (add sent score email contact by step)
       }
     },
 
@@ -525,6 +505,19 @@ export default {
       this.axios.post(this.systemENV.APISERVERURL + "/sendAllMail", data);
     },
 
+    sendTimedown() {
+      this.lock = true;
+      this.sendTime--;
+
+      if (this.sendTime === 0) {
+        this.sendTime = 61;
+        this.lock = false;
+        this.bntLoad = false;
+        this.sendResult = false;
+        this.snedmailWordingBTN = "再次抽測";
+      }
+    },
+
     closeDialog() {
       this.$emit("closeSendTypepup", false);
       this.testMailOpen = false;
@@ -534,6 +527,11 @@ export default {
       this.lock = false;
       this.bntLoad = false;
       this.sendResult = false;
+
+      if (!this.confirmTestmailStatus) {
+        // this.confirmTestmailStatus = false;
+        this.snedmailWordingBTN = "寄送抽測信";
+      }
     },
 
     updateReview() {
