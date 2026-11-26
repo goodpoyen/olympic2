@@ -285,7 +285,6 @@
       </v-progress-circular>
     </v-overlay>
   </v-card>
-  <<<<<<< HEAD
   <v-card v-show="stepperPup">
     <v-card-text>
       <div
@@ -459,13 +458,6 @@
       </v-btn>
     </v-card-actions>
   </v-card>
-  =======
-  <email-stepper
-    v-show="stepperPup"
-    @closeStepper="closeStepper"
-    @getEmailContent="getEmailContent"
-  ></email-stepper>
-  >>>>>>> 6985f14 (add sent score email contact by step)
 </template>
 <style></style>
 
@@ -696,6 +688,19 @@ export default {
       this.axios.post(this.systemENV.APISERVERURL + "/sendAllMail", data);
     },
 
+    sendTimedown() {
+      this.lock = true;
+      this.sendTime--;
+
+      if (this.sendTime === 0) {
+        this.sendTime = 61;
+        this.lock = false;
+        this.bntLoad = false;
+        this.sendResult = false;
+        this.snedmailWordingBTN = "再次抽測";
+      }
+    },
+
     closeDialog() {
       this.$emit("closeSendTypepup", false);
       this.testMailOpen = false;
@@ -705,6 +710,11 @@ export default {
       this.lock = false;
       this.bntLoad = false;
       this.sendResult = false;
+
+      if (!this.confirmTestmailStatus) {
+        // this.confirmTestmailStatus = false;
+        this.snedmailWordingBTN = "寄送抽測信";
+      }
     },
 
     updateReview() {
