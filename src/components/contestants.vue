@@ -1179,8 +1179,8 @@ export default {
       default: () => [],
     },
     scheduleType: {
-      type: String,
-      default: "",
+      type: Number,
+      default: 0,
     },
     itemKey: {
       type: String,
