@@ -13,6 +13,11 @@
       <v-radio-group v-model="selectDowloadTyep" column>
         <v-radio label="甄選資料" value="contestantsList"></v-radio>
         <v-radio
+          v-if="globalSystemValue.system === 'olympic'"
+          label="各校報考人數及缺考率"
+          value="absent"
+        ></v-radio>
+        <v-radio
           v-if="globalSystemValue.system === 'science'"
           label="成績總表"
           value="scoreList"
@@ -66,6 +71,8 @@ export default {
     async controllerDownloadFileConfirm() {
       if (this.selectDowloadTyep === "contestantsList") {
         await this.downloadContestantsFile();
+      } else if (this.selectDowloadTyep === "absent") {
+        await this.downloadContestantsFile();
       } else if (this.selectDowloadTyep === "scoreList") {
         await this.downlodExamTranscrip();
       } else if (this.selectDowloadTyep === "scoreForm") {
@@ -81,7 +88,11 @@ export default {
 
       let uri = "";
       if (this.globalSystemValue.system === "olympic") {
-        uri = "/loadContestantsFile";
+        if (this.selectDowloadTyep === "contestantsList") {
+          uri = "/loadContestantsFile";
+        } else {
+          uri = "/loadAbsentFile";
+        }
       } else {
         uri = "/downloadContestantsExcelByScience";
       }
@@ -90,8 +101,28 @@ export default {
       data.AT = await this.tokenService.getFastAT();
       data.id = this.id;
       data.olympic = this.globalSystemValue.olympic;
-      data.fileName = this.globalSystemValue.olympic;
-      +"_" + "應試資料" + this.globalSystemTool.getNowDataTimeByString();
+
+      if (this.globalSystemValue.system === "olympic") {
+        if (this.selectDowloadTyep === "contestantsList") {
+          data.fileName =
+            this.globalSystemValue.olympic +
+            "_" +
+            "應試資料" +
+            this.globalSystemTool.getNowDataTimeByString();
+        } else {
+          data.fileName =
+            this.globalSystemValue.olympic +
+            "_" +
+            "各校缺考率資料" +
+            this.globalSystemTool.getNowDataTimeByString();
+        }
+      } else {
+        data.fileName =
+          this.globalSystemValue.olympic +
+          "_" +
+          "甄選資料" +
+          this.globalSystemTool.getNowDataTimeByString();
+      }
 
       await this.axios
         .post(this.systemENV.APISERVERURL + uri, data, {
