@@ -33,6 +33,7 @@
           v-model="mailType"
           :label="header.level"
           :value="header.value"
+          :false-value="''"
           :disabled="header.disabled"
           style="
             margin-top: -3px;
@@ -40,7 +41,7 @@
             font-weight: bold;
             color: black;
           "
-          @update:modelValue="mailSelect = mailType === 'exam' ? 'student' : ''"
+          @update:modelValue="mailSelect = ''"
         ></v-checkbox>
         <div v-if="header.targetGroup">
           <v-radio-group
@@ -77,15 +78,6 @@
             (header.testMailConfirm || mailType === 'reviewScore')
           "
         >
-          <v-radio-group
-            v-if="mailType === 'score'"
-            v-model="mailSelect"
-            style="margin-top: 22px; margin-left: 55px; margin-bottom: -16px"
-            row
-          >
-            <v-radio label="成績單 (成績複查使用)" value="query"></v-radio>
-            <v-radio label="參賽證明 (最終結果使用)" value="final"></v-radio>
-          </v-radio-group>
           <v-radio-group
             v-if="mailType === 'reviewScore'"
             v-model="mailSelect"
@@ -228,15 +220,50 @@
       >
         取消
       </v-btn>
-      <v-btn
-        :disabled="mailSelect === '' || mailSelect === null"
-        color="darken-1"
-        text
-        style="color: #2d5bff; font-weight: bold; font-size: 17px"
-        @click="controllerSnedTypeConfirm()"
-      >
-        確定</v-btn
-      >
+      <div v-if="mailType === 'score' || mailType === 'exam'">
+        <v-btn
+          v-if="mailType === 'score' || mailType === ''"
+          :disabled="mailType === '' || mailType === null"
+          color="darken-1"
+          text
+          style="color: #2d5bff; font-weight: bold; font-size: 17px"
+          @click="controllerSnedTypeConfirm()"
+        >
+          確定</v-btn
+        >
+        <v-btn
+          v-else-if="mailType === 'exam'"
+          :disabled="mailSelect === '' || mailSelect === null"
+          color="darken-1"
+          text
+          style="color: #2d5bff; font-weight: bold; font-size: 17px"
+          @click="controllerSnedTypeConfirm()"
+        >
+          確定</v-btn
+        >
+      </div>
+      <div v-else>
+        <v-btn
+          v-if="mailType === 'reviewScore' || mailType === ''"
+          :disabled="mailSelect === '' || mailSelect === null"
+          color="darken-1"
+          text
+          style="color: #2d5bff; font-weight: bold; font-size: 17px"
+          @click="controllerSnedTypeConfirm()"
+        >
+          確定</v-btn
+        >
+        <v-btn
+          v-else-if="mailType === 'reviewExam'"
+          :disabled="mailType === '' || mailType === null"
+          color="darken-1"
+          text
+          style="color: #2d5bff; font-weight: bold; font-size: 17px"
+          @click="controllerSnedTypeConfirm()"
+        >
+          確定</v-btn
+        >
+      </div>
     </v-card-actions>
     <v-overlay v-model="loadShow" class="align-center justify-center">
       <v-progress-circular indeterminate color="primary" :size="60">
@@ -244,11 +271,33 @@
     </v-overlay>
   </v-card>
   <v-card v-show="stepperPup">
-    <email-stepper
-      :mailSelect="mailSelect"
-      :stepperHeight="stepperHeight"
-      @getEmailContent="getEmailContent"
-    ></email-stepper>
+    <v-card-text>
+      <div class="text-subtitle-1 font-weight-bold text-grey-darken-3 mb-2">
+        發送資料選擇
+      </div>
+
+      <v-sheet color="grey-lighten-4" rounded="md" class="pa-3 mb-4 border">
+        <v-radio-group v-model="mailSelect" inline hide-details color="#0046fe">
+          <v-radio
+            label="成績單 (成績複查使用)"
+            value="query"
+            class="mr-6 font-weight-medium"
+          />
+          <v-radio
+            label="參賽證明 (最終結果使用)"
+            value="final"
+            class="font-weight-medium"
+          />
+        </v-radio-group>
+      </v-sheet>
+
+      <v-divider class="mb-5" />
+      <email-stepper
+        :mailSelect="mailSelect"
+        :stepperHeight="stepperHeight"
+        @getEmailContent="getEmailContent"
+      ></email-stepper>
+    </v-card-text>
     <v-card-actions style="margin-top: 3px">
       <v-spacer></v-spacer>
       <v-btn
@@ -275,7 +324,7 @@ export default {
     testMailCheck: true,
     testMail: "",
     mailType: "",
-    mailSelect: "student",
+    mailSelect: "",
     sendResult: false,
     bntLoad: false,
     lock: false,
