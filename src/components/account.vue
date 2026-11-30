@@ -364,7 +364,7 @@
                     </v-radio>
                   </v-radio-group>
                 </v-col>
-                <v-col cols="12" sm="6" md="12" style="margin-top: -40px">
+                <v-col cols="12" sm="6" md="12" style="margin-top: -20px">
                   單位
                   <v-select
                     v-model="editedItem.olympic"
@@ -495,7 +495,7 @@
                   </v-radio-group>
                 </v-col>
                 <v-col
-                  v-if="editedIndex != -1"
+                  v-if="editedIndex != -1 && editedItem.status !== '1'"
                   cols="12"
                   sm="6"
                   md="12"
@@ -504,7 +504,7 @@
                   <div style="font-size: 16px; font-weight: bold">狀態：</div>
                 </v-col>
                 <v-col
-                  v-if="editedIndex != -1"
+                  v-if="editedIndex != -1 && editedItem.status !== '1'"
                   cols="12"
                   sm="2"
                   md="12"
