@@ -39,6 +39,10 @@ module.exports = defineConfig({
   lintOnSave: false,
 
   configureWebpack: (config) => {
+    if (process.env.VUE_APP_MODEENV !== "dev") {
+      config.devtool = false;
+    }
+
     config.output.filename = `js/[name].${timestamp}.js`;
     config.output.chunkFilename = `js/[name].${timestamp}.js`;
 
