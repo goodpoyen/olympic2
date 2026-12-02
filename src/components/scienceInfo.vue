@@ -2931,6 +2931,10 @@ export default {
       this.recordList = [];
       this.selectDowloadTyep = "";
       this.studentExamCode = {};
+
+      this.desserts[this.editedIndex].schoolNumber =
+        this.editedItem.schoolNumber.school_number;
+
       this.desserts[this.editedIndex].birthday = this.desserts[
         this.editedIndex
       ].birthday.replace("-", "/");
