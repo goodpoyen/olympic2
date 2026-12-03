@@ -640,6 +640,7 @@
                     v-if="
                       system === 'science' &&
                       editedItem.type === 5 &&
+                      editedIndex !== -1 &&
                       level === '1'
                     "
                     v-model="editedItem.ytURL"
@@ -671,6 +672,7 @@
                   v-if="
                     system === 'science' &&
                     editedItem.type === 5 &&
+                    editedIndex !== -1 &&
                     level === '1'
                   "
                   cols="12"
