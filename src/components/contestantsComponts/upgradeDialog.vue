@@ -30,7 +30,7 @@
         <v-radio
           v-for="data in upgradeRaceList"
           :key="data.oly_id"
-          :label="data.signup_name"
+          :label="data.office_name"
           :value="data.oly_id"
         ></v-radio>
       </v-radio-group>
