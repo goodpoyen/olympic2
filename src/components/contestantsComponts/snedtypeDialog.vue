@@ -364,7 +364,7 @@ export default {
         return false;
       }
 
-      this.chagneSendTypeContent();
+      this.chagneSendTypeContent(type);
 
       this.updateSendAllMail(type);
 
@@ -411,13 +411,27 @@ export default {
       this.$emit("updateReview", false);
     },
 
-    chagneSendTypeContent(title, text, type) {
+    chagneSendTypeContent(type) {
+      let typeName = "";
+      if (this.globalSystemValue.system === "olympic") {
+        if (type.indexOf("exam") === 0) {
+          typeName = "【考試通知】";
+        } else {
+          typeName = "【成績證明】";
+        }
+      } else {
+        if (type.indexOf("exam") === 0) {
+          typeName = "【甄選證及甄選須知】";
+        } else {
+          typeName = "【成績單】";
+        }
+      }
       let value = {};
 
       (value.title = "信件發送成功"),
         (value.show = "1"),
         (value.icon = "mdi-alert-outline"),
-        (value.text = this.target + this.sendType + "已發送"),
+        (value.text = this.target + typeName + "已發送"),
         (value.type = "");
 
       this.$emit("chagneSendTypeContent", value);
