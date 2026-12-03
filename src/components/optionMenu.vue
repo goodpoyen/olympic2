@@ -1670,7 +1670,7 @@ export default {
         fileName = file.name;
       }
 
-      return fileName ? `已上傳檔案 ${fileName}` : "";
+      return fileName ? `目前使用教學檔案為 ${fileName}` : "";
     },
   },
 
