@@ -483,7 +483,6 @@
             color="blue darken-1"
             text
             @click="deleteItemConfirm"
-            :disabled="!valid"
             style="color: #2d5bff; font-weight: bold; font-size: 17px"
             >刪除</v-btn
           >
