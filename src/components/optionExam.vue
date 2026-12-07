@@ -216,7 +216,7 @@ export default {
                 defaultNumber_C: "",
               },
               {
-                title: "報名人數",
+                title: "需分配人數",
                 value: "totalSignup",
                 filterName: "totalSignup",
                 type: "text",
