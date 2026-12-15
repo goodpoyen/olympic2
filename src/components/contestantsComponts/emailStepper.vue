@@ -216,6 +216,10 @@ export default {
           this.formData.subject = olympicTitle + "參賽證明";
           this.formData.content =
             '<p style="font-size: 16px; text-align: left;">您好</p><p style="font-size: 16px; text-align: left;">附件檔案為您的參賽證明</p>';
+        } else {
+          this.formData.subject = "考生通知單";
+          this.formData.content =
+            '<p style="font-size: 16px; text-align: left;">您好</p><p style="font-size: 16px; text-align: left;"><span style="color: rgb(0, 0, 0);">附件檔案為您此次參加的考生通知單</span></p><p style="font-size: 16px; text-align: left;"><span style="color: rgb(0, 0, 0);">請詳閱附件檔</span><span style="color: rgb(233, 30, 99);">「應考須知」</span></p>';
         }
       },
     },
