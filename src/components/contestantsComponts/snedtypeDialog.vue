@@ -45,7 +45,7 @@
         ></v-checkbox>
         <div v-if="header.targetGroup">
           <v-radio-group
-            v-if="mailType === 'exam'"
+            v-if="globalSystemValue.system !== 'olympic' && mailType === 'exam'"
             v-model="mailSelect"
             style="margin-top: -18px; margin-left: 55px; margin-bottom: -16px"
             row
@@ -231,7 +231,10 @@
       </v-btn>
       <div v-if="mailType === 'score' || mailType === 'exam'">
         <v-btn
-          v-if="mailType === 'score' || mailType === ''"
+          v-if="
+            (mailType === 'score' || mailType === '') &&
+            globalSystemValue.system !== 'olympic'
+          "
           :disabled="mailType === '' || mailType === null"
           color="darken-1"
           text
@@ -241,8 +244,20 @@
           確定</v-btn
         >
         <v-btn
-          v-else-if="mailType === 'exam'"
+          v-else-if="
+            mailType === 'exam' && globalSystemValue.system !== 'olympic'
+          "
           :disabled="mailSelect === '' || mailSelect === null"
+          color="darken-1"
+          text
+          style="color: #2d5bff; font-weight: bold; font-size: 17px"
+          @click="controllerSnedTypeConfirm()"
+        >
+          確定</v-btn
+        >
+        <v-btn
+          v-else
+          :disabled="mailType === '' || mailType === null"
           color="darken-1"
           text
           style="color: #2d5bff; font-weight: bold; font-size: 17px"
@@ -281,11 +296,19 @@
   </v-card>
   <v-card v-show="stepperPup">
     <v-card-text>
-      <div class="text-subtitle-1 font-weight-bold text-grey-darken-3 mb-2">
+      <div
+        v-if="mailType === 'score'"
+        class="text-subtitle-1 font-weight-bold text-grey-darken-3 mb-2"
+      >
         發送資料選擇
       </div>
 
-      <v-sheet color="grey-lighten-4" rounded="md" class="pa-3 mb-4 border">
+      <v-sheet
+        v-if="mailType === 'score'"
+        color="grey-lighten-4"
+        rounded="md"
+        class="pa-3 mb-4 border"
+      >
         <v-radio-group v-model="mailSelect" inline hide-details color="#0046fe">
           <v-radio
             label="成績單 (成績複查使用)"
@@ -297,6 +320,33 @@
             value="final"
             class="font-weight-medium"
           />
+        </v-radio-group>
+      </v-sheet>
+
+      <div
+        v-if="mailType === 'exam'"
+        class="text-subtitle-1 font-weight-bold text-grey-darken-3 mb-2"
+      >
+        發送對象選擇
+      </div>
+
+      <v-sheet
+        v-if="mailType === 'exam'"
+        color="grey-lighten-4"
+        rounded="md"
+        class="pa-3 mb-4 border"
+      >
+        <v-radio-group v-model="mailSelect" inline hide-details color="#0046fe">
+          <v-radio
+            label="應試學生"
+            value="student"
+            class="mr-6 font-weight-medium"
+          ></v-radio>
+          <v-radio
+            label="學校聯絡人"
+            value="teacher"
+            class="mr-6 font-weight-medium"
+          ></v-radio>
         </v-radio-group>
       </v-sheet>
 
@@ -387,7 +437,12 @@ export default {
       } else if (this.mailType === "reviewScore") {
         await this.reviewScore();
       } else if (this.mailType === "exam") {
-        await this.sendAllMail("exam");
+        if (this.globalSystemValue.system === "olympic") {
+          this.stepperPup = true;
+          this.mailTypePup = false;
+        } else {
+          await this.sendAllMail("exam");
+        }
       } else if (this.mailType === "score") {
         if (this.globalSystemValue.system === "olympic") {
           this.stepperPup = true;
@@ -545,6 +600,8 @@ export default {
           this.$emit("sendTestMail", this.emailPayload);
           this.testMailCheck = false;
         }
+      } else if (this.mailType === "exam") {
+        this.sendAllMail(this.mailType);
       }
     },
 
