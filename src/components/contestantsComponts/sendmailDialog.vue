@@ -1,10 +1,5 @@
 <template>
-  <v-card
-    v-if="
-      (sendMailtype !== 'score' && sendMailtype !== 'multiScore') ||
-      globalSystemValue.system === 'science'
-    "
-  >
+  <v-card v-if="globalSystemValue.system === 'science'">
     <v-card-title
       v-if="pupTitleShow === '1'"
       style="background-color: #2d5bff; height: 48px"
@@ -70,10 +65,7 @@
     </v-overlay>
   </v-card>
   <v-card
-    v-if="
-      (sendMailtype === 'score' || sendMailtype === 'multiScore') &&
-      globalSystemValue.system === 'olympic'
-    "
+    v-if="globalSystemValue.system === 'olympic'"
     elevation="3"
     rounded="lg"
     max-height="80vh"
@@ -106,7 +98,12 @@
         發送資料選擇
       </div>
 
-      <v-sheet color="grey-lighten-4" rounded="md" class="pa-3 mb-4 border">
+      <v-sheet
+        v-if="sendMailtype === 'score' || sendMailtype === 'multiScore'"
+        color="grey-lighten-4"
+        rounded="md"
+        class="pa-3 mb-4 border"
+      >
         <v-radio-group v-model="mailSelect" inline hide-details color="#0046fe">
           <v-radio
             label="成績單 (成績複查使用)"
@@ -189,6 +186,7 @@ export default {
   methods: {
     async controllerSnedMailConfirm() {
       if (this.sendMailtype === "exam") {
+        console.log(88413);
         await this.sendExamCodeMail();
       } else if (this.sendMailtype === "score") {
         await this.sendScroeMail();
@@ -209,23 +207,49 @@ export default {
 
       this.chagneSendMailContent();
 
-      const data = {};
-      data.AT = await this.tokenService.getFastAT();
-      data.stId = this.tempItem.stId;
-      data.olyId = this.tempItem.olyId;
-      data.contestantsIdList = [];
-      data.sendMailSelected = "student";
-      data.contestantsIdList.push(this.tempItem.contestantsId);
-      data.olympic = this.globalSystemValue.olympic;
+      if (this.globalSystemValue.system === "olympic") {
+        const data = {};
+        data.AT = await this.tokenService.getFastAT();
+        data.stId = this.tempItem.stId;
+        data.olyId = this.tempItem.olyId;
+        data.contestantsIdList = [];
+        data.sendMailSelected = "student";
+        data.contestantsIdList.push(this.tempItem.contestantsId);
+        data.olympic = this.globalSystemValue.olympic;
 
-      this.tempItem.sendExamNotice = true;
+        data.subject = this.emailPayload.subject;
+        data.emailContact = this.emailPayload.content;
 
-      this.setDesserts();
+        this.tempItem.sendExamNotice = true;
 
-      await this.axios.post(
-        this.systemENV.APISERVERURL + "/sendExamCodeMail",
-        data,
-      );
+        this.setDesserts();
+
+        await this.axios.post(
+          this.systemENV.APISERVERURL + "/sendExamCodeMail",
+          data,
+        );
+      } else {
+        const data = {};
+        data.AT = await this.tokenService.getFastAT();
+        data.stId = this.tempItem.stId;
+        data.olyId = this.tempItem.olyId;
+        data.contestantsIdList = [];
+        data.sendMailSelected = "student";
+        data.contestantsIdList.push(this.tempItem.contestantsId);
+        data.olympic = this.globalSystemValue.olympic;
+
+        data.subject = "";
+        data.emailContact = "";
+
+        this.tempItem.sendExamNotice = true;
+
+        this.setDesserts();
+
+        await this.axios.post(
+          this.systemENV.APISERVERURL + "/sendExamCodeMail",
+          data,
+        );
+      }
     },
 
     async sendScroeMail() {
@@ -247,12 +271,7 @@ export default {
         data.sendMailSelected = this.mailSelect;
         data.scheduleType = this.scheduleType;
 
-        if (this.globalSystemValue.system === "science") {
-          data.subject = this.scoreSubject;
-        } else {
-          data.subject = this.emailPayload.subject;
-        }
-
+        data.subject = this.emailPayload.subject;
         data.emailContact = this.emailPayload.content;
 
         await this.axios.post(
@@ -295,6 +314,9 @@ export default {
       data.contestantsIdList = [];
       data.sendMailSelected = "student";
       data.olympic = this.globalSystemValue.olympic;
+
+      data.subject = this.emailPayload.subject;
+      data.emailContact = this.emailPayload.content;
 
       this.multiSelect.forEach((item, index) => {
         if (this.scheduleType === 1) {
@@ -361,10 +383,13 @@ export default {
 
       if (this.sendMailtype === "score") {
         this.sendScroeMail();
-      } else {
+      } else if (this.sendMailtype === "multiScore") {
         this.sendMultiScroeMail();
+      } else if (this.sendMailtype === "exam") {
+        this.sendExamCodeMail();
+      } else if (this.sendMailtype === "multiExam") {
+        this.sendMultiExamCodeMail();
       }
-      // this.sendAllMail(this.mailType);
     },
 
     chagneSendMailContent(title, text, type) {
