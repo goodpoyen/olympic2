@@ -137,7 +137,7 @@
             v-if="step < 3"
             color="primary"
             variant="flat"
-            :disabled="isNextDisabled"
+            :disabled="isNextDisabled || disabled"
             @click="handleNext"
           >
             下一步
@@ -199,6 +199,10 @@ export default {
   props: {
     stepperHeight: "",
     mailSelect: "",
+    disabled: {
+      type: Boolean,
+      default: false,
+    },
   },
   watch: {
     mailSelect: {
@@ -271,8 +275,8 @@ export default {
     handleClose() {
       this.step = 1;
       this.isSubmitted = false;
-      this.formData.subject = "";
-      this.formData.content = "";
+      // this.formData.subject = "";
+      // this.formData.content = "";
 
       this.$emit("close");
     },
