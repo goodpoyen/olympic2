@@ -350,9 +350,64 @@
         </v-radio-group>
       </v-sheet>
 
+      <div class="text-subtitle-1 font-weight-bold text-grey-darken-3 mb-2">
+        發送學校選擇
+      </div>
+
+      <v-autocomplete
+        v-model="selectedSchools"
+        :disabled="mailSelect !== 'teacher' && mailSelect !== 'final'"
+        :items="schoolList"
+        item-title="title"
+        item-value="value"
+        label="多選學校（可搜尋）"
+        multiple
+        clearable
+      >
+        <template #prepend-item>
+          <v-list-item
+            v-if="schoolList.length > 0"
+            title="全選"
+            @click="toggleSelectAll"
+          >
+            <template #prepend>
+              <v-checkbox-btn
+                :model-value="isAllSelected"
+                :indeterminate="isPartialSelected"
+                color="primary"
+              ></v-checkbox-btn>
+            </template>
+          </v-list-item>
+          <v-divider v-if="schoolList.length > 0" class="mt-2"></v-divider>
+        </template>
+
+        <template #selection="{ item, index }">
+          <v-chip
+            v-if="index < 2"
+            closable
+            size="small"
+            @click:close="removeSchool(item.value)"
+          >
+            {{ item.title }}
+          </v-chip>
+
+          <span
+            v-if="index === 2"
+            class="text-grey text-caption align-self-center ms-1"
+          >
+            (+{{ selectedSchools.length - 2 }} 所學校)
+          </span>
+        </template></v-autocomplete
+      >
+
       <v-divider class="mb-5" />
       <email-stepper
         :mailSelect="mailSelect"
+        :disabled="
+          !mailSelect ||
+          (mailSelect === 'teacher' && selectedSchools.length === 0) ||
+          (mailSelect === 'final' && selectedSchools.length === 0)
+        "
         :stepperHeight="stepperHeight"
         @getEmailContent="getEmailContent"
       ></email-stepper>
@@ -391,6 +446,8 @@ export default {
     mailTypePup: true,
     emailPayload: { subject: "", content: "" },
     stepperHeight: "100%",
+    schoolList: [],
+    selectedSchools: [],
   }),
 
   props: {
@@ -427,6 +484,21 @@ export default {
   components: { emailStepper },
 
   watch: {},
+
+  computed: {
+    isAllSelected() {
+      return (
+        this.schoolList.length > 0 &&
+        this.selectedSchools.length === this.schoolList.length
+      );
+    },
+    isPartialSelected() {
+      return (
+        this.selectedSchools.length > 0 &&
+        this.selectedSchools.length < this.schoolList.length
+      );
+    },
+  },
 
   beforeDestroy() {},
 
@@ -534,6 +606,7 @@ export default {
       data.sendMailSelected = this.mailSelect;
       data.olympic = this.globalSystemValue.olympic;
       data.scheduleType = this.scheduleType;
+      data.schoolList = this.selectedSchools.join(",");
 
       if (this.globalSystemValue.system === "science") {
         data.subject = this.scoreSubject;
@@ -562,7 +635,9 @@ export default {
         return false;
       }
 
-      this.chagneSendTypeContent(type);
+      if (this.globalSystemValue.system === "science") {
+        this.chagneSendTypeContent(type);
+      }
 
       this.updateSendAllMail(type);
 
@@ -639,7 +714,38 @@ export default {
       this.testMail = "";
       this.$emit("confirmTestMail", "sendtype");
     },
+
+    toggleSelectAll() {
+      if (this.isAllSelected) {
+        this.selectedSchools = [];
+      } else {
+        this.selectedSchools = this.schoolList.map((item) => item.value);
+      }
+    },
+
+    removeSchool(value) {
+      this.selectedSchools = this.selectedSchools.filter((v) => v !== value);
+    },
+
+    async getSignupSchoolByOly() {
+      const data = {};
+      data.AT = await this.tokenService.getFastAT();
+      data.id = this.id;
+      data.olympic = this.globalSystemValue.olympic;
+
+      await this.axios
+        .post(this.systemENV.APISERVERURL + "/getSignupSchoolByOly", data)
+        .then((response) => {
+          // console.log(response.data);
+          this.schoolList = response.data.resultData;
+        })
+        .catch(function (error) {
+          // console.log(error);
+        });
+    },
   },
-  async mounted() {},
+  async mounted() {
+    this.getSignupSchoolByOly();
+  },
 };
 </script>
