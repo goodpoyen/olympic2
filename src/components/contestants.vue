@@ -1085,7 +1085,6 @@ import ImportexamtranscripDialog from "./contestantsComponts/importexamtranscrip
 
 export default {
   data: () => ({
-    itemKey: "",
     loadShow: false,
     alertPup: false,
     absentPup: false,
