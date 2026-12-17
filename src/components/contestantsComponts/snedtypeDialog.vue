@@ -314,10 +314,7 @@
         </v-radio-group>
       </v-sheet>
 
-      <div
-        v-if="mailType === 'exam'"
-        class="text-subtitle-1 font-weight-bold text-grey-darken-3 mb-2"
-      >
+      <div class="text-subtitle-1 font-weight-bold text-grey-darken-3 mb-2">
         發送對象選擇
       </div>
 
@@ -341,13 +338,42 @@
         </v-radio-group>
       </v-sheet>
 
+      <v-sheet
+        v-else
+        color="grey-lighten-4"
+        rounded="md"
+        class="pa-3 mb-4 border"
+      >
+        <v-radio-group
+          :disabled="mailSelect !== 'final'"
+          v-model="scoreTarget"
+          inline
+          hide-details
+          color="#0046fe"
+        >
+          <v-radio
+            label="應試學生"
+            value="student"
+            class="mr-6 font-weight-medium"
+          ></v-radio>
+          <v-radio
+            label="學校聯絡人"
+            value="teacher"
+            class="mr-6 font-weight-medium"
+          ></v-radio>
+        </v-radio-group>
+      </v-sheet>
+
       <div class="text-subtitle-1 font-weight-bold text-grey-darken-3 mb-2">
         發送學校選擇
       </div>
 
       <v-autocomplete
         v-model="selectedSchools"
-        :disabled="mailSelect !== 'teacher' && mailSelect !== 'final'"
+        :disabled="
+          (mailType === 'exam' && mailSelect !== 'teacher') ||
+          (mailType === 'score' && scoreTarget === '')
+        "
         :items="schoolList"
         item-title="title"
         item-value="value"
@@ -430,6 +456,7 @@ export default {
     testMail: "",
     mailType: "",
     mailSelect: "",
+    scoreTarget: "",
     sendResult: false,
     bntLoad: false,
     lock: false,
@@ -595,6 +622,7 @@ export default {
       data.olyId = this.id;
       data.sendMailType = this.mailType;
       data.sendMailSelected = this.mailSelect;
+      data.scoreTarget = this.scoreTarget;
       data.olympic = this.globalSystemValue.olympic;
       data.scheduleType = this.scheduleType;
       data.schoolList = this.selectedSchools.join(",");
