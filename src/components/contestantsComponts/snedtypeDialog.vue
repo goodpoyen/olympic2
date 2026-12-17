@@ -309,7 +309,16 @@
         rounded="md"
         class="pa-3 mb-4 border"
       >
-        <v-radio-group v-model="mailSelect" inline hide-details color="#0046fe">
+        <v-radio-group
+          v-model="mailSelect"
+          inline
+          hide-details
+          color="#0046fe"
+          @update:modelValue="
+            selectedSchools = [];
+            scoreTarget = '';
+          "
+        >
           <v-radio
             label="成績單 (成績複查使用)"
             value="query"
@@ -333,7 +342,13 @@
         rounded="md"
         class="pa-3 mb-4 border"
       >
-        <v-radio-group v-model="mailSelect" inline hide-details color="#0046fe">
+        <v-radio-group
+          v-model="mailSelect"
+          inline
+          hide-details
+          color="#0046fe"
+          @update:modelValue="selectedSchools = []"
+        >
           <v-radio
             label="應試學生"
             value="student"
@@ -381,7 +396,7 @@
         v-model="selectedSchools"
         :disabled="
           (mailType === 'exam' && mailSelect !== 'teacher') ||
-          (mailType === 'score' && scoreTarget === '')
+          (mailType === 'score' && scoreTarget !== 'teacher')
         "
         :items="schoolList"
         item-title="title"
@@ -432,7 +447,9 @@
         :disabled="
           !mailSelect ||
           (mailSelect === 'teacher' && selectedSchools.length === 0) ||
-          (mailSelect === 'final' && selectedSchools.length === 0)
+          (mailSelect === 'final' &&
+            scoreTarget === 'teacher' &&
+            selectedSchools.length === 0)
         "
         :stepperHeight="stepperHeight"
         @getEmailContent="getEmailContent"
@@ -631,10 +648,15 @@ export default {
       data.olyId = this.id;
       data.sendMailType = this.mailType;
       data.sendMailSelected = this.mailSelect;
-      data.scoreTarget = this.scoreTarget;
       data.olympic = this.globalSystemValue.olympic;
       data.scheduleType = this.scheduleType;
       data.schoolList = this.selectedSchools.join(",");
+
+      if (this.mailSelect === "query") {
+        data.scoreTarget = "student";
+      } else {
+        data.scoreTarget = this.scoreTarget;
+      }
 
       if (this.globalSystemValue.system === "science") {
         data.subject = this.scoreSubject;
