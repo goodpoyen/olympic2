@@ -362,7 +362,7 @@
                 <v-col
                   cols="12"
                   sm="12"
-                  md="6"
+                  md="7"
                   style="margin-top: -31px; margin-left: 2px"
                 >
                   <v-text-field
@@ -373,18 +373,18 @@
                     :rules="emailRules"
                     required
                   >
-                    <!-- <template #details>
+                    <template #details>
                       <span class="text-error text-caption"
-                        >避免使用 outlook hotmail msn icloud yahoo
-                        信箱，以免收不到信。</span
+                        >建議填寫 Gmail
+                        信箱，依過往收件情形，其收信較為穩定；填寫後請留意收信。</span
                       >
-                    </template> -->
+                    </template>
                   </v-text-field>
                 </v-col>
                 <v-col
                   cols="12"
                   sm="12"
-                  md="6"
+                  md="5"
                   style="margin-top: -18px; margin-left: -13px"
                 >
                   <v-btn
