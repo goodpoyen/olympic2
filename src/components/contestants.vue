@@ -49,6 +49,17 @@
         <span style="margin-left: 10px">
           {{ teacherNotice.notice }} / {{ teacherNotice.total }}
         </span>
+        <v-icon
+          :title="'寄送' + titleScore"
+          medium
+          style="margin-left: 20px; color: #2bcd2b"
+        >
+          mdi-license
+        </v-icon>
+        <span style="margin-left: 10px"
+          >{{ teacherNoticeByScore.notice }} /
+          {{ teacherNoticeByScore.total }}</span
+        >
       </div>
     </div>
     <v-data-table
@@ -1197,6 +1208,10 @@ export default {
       type: Object,
       default: () => {},
     },
+    teacherNoticeByScore: {
+      type: Object,
+      default: () => {},
+    },
   },
 
   components: {
@@ -2209,6 +2224,7 @@ export default {
 
     async getContestantsInfo() {
       this.$emit("getTeacherNotice", this.id);
+      this.$emit("getTeacherNoticeByScore", this.id);
 
       await this.tokenService.renewLT();
 

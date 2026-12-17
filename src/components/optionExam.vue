@@ -86,9 +86,11 @@
               :sendExamNotice="sendExamNotice"
               :sendExamScoreNoice="sendExamScoreNoice"
               :teacherNotice="teacherNotice"
+              :teacherNoticeByScore="teacherNoticeByScore"
               @updateFilter="updateFilter"
               @updateDesserts="updateDesserts"
               @getTeacherNotice="getTeacherNotice"
+              @getTeacherNoticeByScore="getTeacherNoticeByScore"
             ></contestants>
           </v-container>
         </v-tabs-window-item>
@@ -127,6 +129,7 @@ export default {
     fixCodeName: true,
     tab: null,
     teacherNotice: {},
+    teacherNoticeByScore: {},
     scheduleType: 0,
     itemKey: "",
   }),
@@ -314,6 +317,7 @@ export default {
 
     async getContestantsInfo() {
       this.getTeacherNotice(this.id);
+      this.getTeacherNoticeByScore(this.id);
 
       await this.tokenService.renewLT();
 
@@ -572,10 +576,26 @@ export default {
       data.id = olyId;
 
       await this.axios
-        .post(this.systemENV.APISERVERURL + "/getTeacherNotice", data)
+        .post(this.systemENV.APISERVERURL + "/getTeacherNoticeByExam", data)
         .then((response) => {
           // console.log(response.data);
           this.teacherNotice = response.data.resultData;
+        })
+        .catch(function (error) {
+          // console.log(error);
+        });
+    },
+
+    async getTeacherNoticeByScore(olyId) {
+      const data = {};
+      data.AT = await this.tokenService.getFastAT();
+      data.id = olyId;
+
+      await this.axios
+        .post(this.systemENV.APISERVERURL + "/getTeacherNoticeByScore", data)
+        .then((response) => {
+          // console.log(response.data);
+          this.teacherNoticeByScore = response.data.resultData;
         })
         .catch(function (error) {
           // console.log(error);
