@@ -94,7 +94,10 @@
     </v-card-title>
 
     <v-card-text class="pa-6 overflow-y-auto custom-scrollbar">
-      <div class="text-subtitle-1 font-weight-bold text-grey-darken-3 mb-2">
+      <div
+        v-if="sendMailtype === 'score' || sendMailtype === 'multiScore'"
+        class="text-subtitle-1 font-weight-bold text-grey-darken-3 mb-2"
+      >
         發送資料選擇
       </div>
 

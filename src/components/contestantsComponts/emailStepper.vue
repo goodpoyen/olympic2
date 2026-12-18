@@ -76,6 +76,18 @@
                 <v-divider class="mb-3"></v-divider>
                 <div class="text-caption text-grey mb-2">信件內容預覽</div>
                 <div
+                  v-if="mailSelect === 'final' && scoreTarget === 'teacher'"
+                  style="
+                    min-height: 120px;
+                    line-height: 1.6;
+                    white-space: pre-wrap;
+                  "
+                  v-html="
+                    formData.content + listData + systemWord + assistantData
+                  "
+                ></div>
+                <div
+                  v-else
                   style="
                     min-height: 120px;
                     line-height: 1.6;
@@ -194,11 +206,16 @@ export default {
       subjectRules: [(v) => !!v?.trim() || "請輸入郵件主旨"],
       contentRules: [(v) => !this.isContentEmpty(v) || "請輸入信件內容"],
       assistantData: "",
+      listData: "",
     };
   },
   props: {
     stepperHeight: "",
     mailSelect: "",
+    scoreTarget: {
+      type: String,
+      default: "",
+    },
     disabled: {
       type: Boolean,
       default: false,
@@ -219,11 +236,52 @@ export default {
         } else if (newVal === "final") {
           this.formData.subject = olympicTitle + "參賽證明";
           this.formData.content =
-            '<p style="font-size: 16px; text-align: left;">您好</p><p style="font-size: 16px; text-align: left;">附件檔案為您的參賽證明</p>';
+            '<p style="font-size: 16px; text-align: left;">同學 您好</p><p style="font-size: 16px; text-align: left;">附件檔案為您的參賽證明</p>';
         } else {
           this.formData.subject = "考生通知單";
           this.formData.content =
             '<p style="font-size: 16px; text-align: left;">您好</p><p style="font-size: 16px; text-align: left;"><span style="color: rgb(0, 0, 0);">附件檔案為您此次參加的考生通知單</span></p><p style="font-size: 16px; text-align: left;"><span style="color: rgb(0, 0, 0);">請詳閱附件檔</span><span style="color: rgb(233, 30, 99);">「應考須知」</span></p>';
+        }
+      },
+    },
+
+    scoreTarget: {
+      immediate: true,
+      handler(newVal) {
+        let olympicTitle = this.globalSystemTool.getOlyAllName(
+          this.globalSystemValue.olympic,
+        );
+
+        if (this.mailSelect === "final" && newVal === "teacher") {
+          this.listData =
+            "<br><p style='font-size: 16px; text-align: left;'>以下為本次次選拔考生成績資料：</p><br>" +
+            "<table style='border-collapse: collapse; border: 2px solid black'><thead><tr>" +
+            "<th scope='col' style='border: 1px solid black'>" +
+            "准考證號碼" +
+            "</th>" +
+            "<th scope='col' style='border: 1px solid black'>" +
+            "姓名" +
+            "</th>" +
+            "<th scope='col' style='border: 1px solid black'>" +
+            "年級" +
+            "</th>" +
+            "<th scope='col' style='border: 1px solid black'>" +
+            "學校" +
+            "</th>" +
+            "<th scope='col' style='border: 1px solid black'>" +
+            "總分" +
+            "</th>" +
+            " </tr></thead>" +
+            "<tbody>" +
+            "</tbody></table>";
+
+          this.formData.subject = olympicTitle + "成績單總表";
+          this.formData.content =
+            '<p style="font-size: 16px; text-align: left;">老師 您好</p><p style="font-size: 16px; text-align: left;">貴校成績單總表資料如下</p>';
+        } else if (this.mailSelect === "final" && newVal === "student") {
+          this.formData.subject = olympicTitle + "參賽證明";
+          this.formData.content =
+            '<p style="font-size: 16px; text-align: left;">同學 您好</p><p style="font-size: 16px; text-align: left;">附件檔案為您的參賽證明</p>';
         }
       },
     },

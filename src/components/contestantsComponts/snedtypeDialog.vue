@@ -443,6 +443,7 @@
             selectedSchools.length === 0)
         "
         :stepperHeight="stepperHeight"
+        :scoreTarget="scoreTarget"
         @getEmailContent="getEmailContent"
       ></email-stepper>
     </v-card-text>
