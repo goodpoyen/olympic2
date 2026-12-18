@@ -76,7 +76,10 @@
                 <v-divider class="mb-3"></v-divider>
                 <div class="text-caption text-grey mb-2">信件內容預覽</div>
                 <div
-                  v-if="mailSelect === 'final' && scoreTarget === 'teacher'"
+                  v-if="
+                    (mailSelect === 'final' && scoreTarget === 'teacher') ||
+                    mailSelect === 'teacher'
+                  "
                   style="
                     min-height: 120px;
                     line-height: 1.6;
@@ -237,6 +240,38 @@ export default {
           this.formData.subject = olympicTitle + "參賽證明";
           this.formData.content =
             '<p style="font-size: 16px; text-align: left;">同學 您好</p><p style="font-size: 16px; text-align: left;">附件檔案為您的參賽證明</p>';
+        } else if (newVal === "teacher") {
+          this.listData =
+            "<br><p style='font-size: 16px; text-align: left;'>以下為本次次選拔考生詳細應試資料：</p><br>" +
+            "<table style='border-collapse: collapse; border: 2px solid black'><thead><tr>" +
+            "<th scope='col' style='border: 1px solid black'>" +
+            "姓名" +
+            "</th>" +
+            "<th scope='col' style='border: 1px solid black'>" +
+            "識別碼" +
+            "</th>" +
+            "<th scope='col' style='border: 1px solid black'>" +
+            "年級" +
+            "</th>" +
+            "<th scope='col' style='border: 1px solid black'>" +
+            "應試號碼" +
+            "</th>" +
+            "<th scope='col' style='border: 1px solid black'>" +
+            "考區" +
+            "</th>" +
+            "<th scope='col' style='border: 1px solid black'>" +
+            "考場" +
+            "</th>" +
+            "<th scope='col' style='border: 1px solid black'>" +
+            "座號" +
+            "</th>" +
+            " </tr></thead>" +
+            "<tbody>" +
+            "</tbody></table>";
+
+          this.formData.subject = olympicTitle + "考試通知總表";
+          this.formData.content =
+            '<p style="font-size: 16px; text-align: left;">老師 您好</p><p style="font-size: 16px; text-align: left;">貴校考試通知總表資料如下</p>';
         } else {
           this.formData.subject = "考生通知單";
           this.formData.content =
