@@ -88,7 +88,10 @@
           "
         >
           <v-radio-group
-            v-if="mailType === 'reviewScore'"
+            v-if="
+              globalSystemValue.system === 'olympic' &&
+              mailType === 'reviewScore'
+            "
             v-model="mailSelect"
             style="margin-top: -20px; margin-left: 55px; margin-bottom: -16px"
             row
@@ -269,7 +272,7 @@
       <div v-else>
         <v-btn
           v-if="mailType === 'reviewScore' || mailType === ''"
-          :disabled="mailSelect === '' || mailSelect === null"
+          :disabled="mailType === '' || mailType === null"
           color="darken-1"
           text
           style="color: #2d5bff; font-weight: bold; font-size: 17px"
@@ -278,7 +281,7 @@
           確定</v-btn
         >
         <v-btn
-          v-else-if="mailType === 'reviewExam'"
+          v-else
           :disabled="mailType === '' || mailType === null"
           color="darken-1"
           text
