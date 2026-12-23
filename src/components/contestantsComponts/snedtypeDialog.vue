@@ -48,7 +48,16 @@
             style="margin-top: -18px; margin-left: 55px; margin-bottom: -16px"
             row
           >
-            <v-radio label="應試學生" value="student"></v-radio>
+            <v-radio
+              v-if="globalSystemValue.system === 'olympic'"
+              label="應試學生"
+              value="student"
+            ></v-radio>
+            <v-radio
+              v-if="globalSystemValue.system === 'science'"
+              label="甄選學生"
+              value="student"
+            ></v-radio>
             <v-radio
               v-if="globalSystemValue.system === 'olympic'"
               label="學校聯絡人"
