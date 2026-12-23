@@ -215,7 +215,7 @@
               v-model="selectOlyId"
               label="篩選選拔活動"
               :items="scheduleList"
-              item-title="signupName"
+              item-title="officeName"
               item-value="olyId"
               variant="underlined"
               style="width: 200px"
@@ -1751,7 +1751,7 @@ export default {
 
             allSchedule.olyId = 0;
 
-            allSchedule.signupName = "全部";
+            allSchedule.officeName = "全部";
 
             this.scheduleList.unshift(allSchedule);
           } else {
