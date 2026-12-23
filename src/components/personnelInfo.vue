@@ -1045,11 +1045,10 @@
                 >
                   <v-textarea
                     v-model="sendMail.emailContent"
-                    outlined
-                    name="input-7-4"
+                    variant="outlined"
                     label="請輸入信件內容"
                     :counter="500"
-                    :rules="[(v) => v.length <= 500 || '超過規定字數']"
+                    :rules="[(v) => !v || v.length <= 500 || '超過規定字數']"
                   ></v-textarea>
                 </v-col>
                 <v-col
@@ -1088,8 +1087,7 @@
                 >
                   <v-textarea
                     v-model="editedItem.remark"
-                    outlined
-                    name="input-7-4"
+                    variant="outlined"
                     label="請輸入備註內容"
                     :counter="100"
                     :rules="[(v) => v.length <= 100 || '超過規定字數']"
