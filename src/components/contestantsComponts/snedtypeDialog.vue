@@ -41,7 +41,11 @@
             font-weight: bold;
             color: black;
           "
-          @update:modelValue="mailSelect = ''"
+          @update:modelValue="
+            globalSystemValue.system === 'olympic'
+              ? (mailSelect = '')
+              : (mailSelect = 'student')
+          "
         ></v-checkbox>
         <div v-if="header.targetGroup">
           <v-radio-group
@@ -800,6 +804,12 @@ export default {
   },
   async mounted() {
     this.getSignupSchoolByOly();
+
+    if (this.globalSystemValue.system === "olympic") {
+      this.mailSelect = "";
+    } else {
+      this.mailSelect = "student";
+    }
   },
 };
 </script>
