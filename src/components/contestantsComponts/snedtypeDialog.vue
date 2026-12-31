@@ -323,7 +323,7 @@
           color="#0046fe"
           @update:modelValue="
             selectedSchools = [];
-            scoreTarget = '';
+            scoreTarget = mailSelect === 'query' ? 'student' : '';
           "
         >
           <v-radio
@@ -376,7 +376,6 @@
         class="pa-3 mb-4 border"
       >
         <v-radio-group
-          :disabled="mailSelect !== 'final'"
           v-model="scoreTarget"
           inline
           hide-details
@@ -388,6 +387,7 @@
             class="mr-6 font-weight-medium"
           ></v-radio>
           <v-radio
+            :disabled="mailSelect !== 'final' && mailSelect !== ''"
             label="學校聯絡人"
             value="teacher"
             class="mr-6 font-weight-medium"
