@@ -241,33 +241,53 @@ export default {
           this.formData.content =
             '<p style="font-size: 16px; text-align: left;">同學 您好</p><p style="font-size: 16px; text-align: left;">附件檔案為您的參賽證明</p>';
         } else if (newVal === "teacher") {
+          let pStyle =
+            "font-family: 'Microsoft JhengHei', 'PingFang TC', Arial, sans-serif; font-size: 16px; font-weight: bold; color: #2c3e50; text-align: left; margin: 20px 0 10px 0;";
+          let wrapperStyle =
+            "width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0 16px 0; border-radius: 6px; border: 1px solid #e0e0e0;";
+          let tableStyle =
+            "width: 100%; min-width: 650px; border-collapse: collapse; font-family: 'Microsoft JhengHei', 'PingFang TC', Arial, sans-serif; font-size: 14px; color: #333333;";
+          let thStyle =
+            "background-color: #2c3e50; color: #ffffff; font-weight: bold; padding: 12px 10px; border-bottom: 2px solid #1a252f; border-right: 1px solid #34495e; text-align: center; white-space: nowrap;";
+
           this.listData =
-            "<br><p style='font-size: 16px; text-align: left;'>以下為本次次選拔考生詳細應試資料：</p><br>" +
-            "<table style='border-collapse: collapse; border: 2px solid black'><thead><tr>" +
-            "<th scope='col' style='border: 1px solid black'>" +
-            "姓名" +
-            "</th>" +
-            "<th scope='col' style='border: 1px solid black'>" +
-            "識別碼" +
-            "</th>" +
-            "<th scope='col' style='border: 1px solid black'>" +
-            "年級" +
-            "</th>" +
-            "<th scope='col' style='border: 1px solid black'>" +
-            "應試號碼" +
-            "</th>" +
-            "<th scope='col' style='border: 1px solid black'>" +
-            "考區" +
-            "</th>" +
-            "<th scope='col' style='border: 1px solid black'>" +
-            "考場" +
-            "</th>" +
-            "<th scope='col' style='border: 1px solid black'>" +
-            "座號" +
-            "</th>" +
-            " </tr></thead>" +
+            "<br>" +
+            "<p style='" +
+            pStyle +
+            "'>以下為本次選拔考生詳細應試資料：</p>" +
+            "<div style='" +
+            wrapperStyle +
+            "'>" +
+            "<table style='" +
+            tableStyle +
+            "'>" +
+            "<thead><tr>" +
+            "<th scope='col' style='" +
+            thStyle +
+            "'>姓名</th>" +
+            "<th scope='col' style='" +
+            thStyle +
+            "'>識別碼</th>" +
+            "<th scope='col' style='" +
+            thStyle +
+            "'>年級</th>" +
+            "<th scope='col' style='" +
+            thStyle +
+            "'>應試號碼</th>" +
+            "<th scope='col' style='" +
+            thStyle +
+            "'>考區</th>" +
+            "<th scope='col' style='" +
+            thStyle +
+            "'>考場</th>" +
+            "<th scope='col' style='" +
+            thStyle +
+            " border-right: none;'>座號</th>" +
+            "</tr></thead>" +
             "<tbody>" +
-            "</tbody></table>";
+            "</tbody>" +
+            "</table>" +
+            "</div>";
 
           this.formData.subject = olympicTitle + "考試通知總表";
           this.formData.content =
@@ -288,27 +308,47 @@ export default {
         );
 
         if (this.mailSelect === "final" && newVal === "teacher") {
+          let pStyle =
+            "font-family: 'Microsoft JhengHei', 'PingFang TC', Arial, sans-serif; font-size: 16px; font-weight: bold; color: #2c3e50; text-align: left; margin: 20px 0 10px 0;";
+          let wrapperStyle =
+            "width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0 16px 0; border-radius: 6px; border: 1px solid #e0e0e0;";
+          let tableStyle =
+            "width: 100%; min-width: 550px; border-collapse: collapse; font-family: 'Microsoft JhengHei', 'PingFang TC', Arial, sans-serif; font-size: 14px; color: #333333;";
+          let thStyle =
+            "background-color: #2c3e50; color: #ffffff; font-weight: bold; padding: 12px 10px; border-bottom: 2px solid #1a252f; border-right: 1px solid #34495e; text-align: center; white-space: nowrap;";
+
           this.listData =
-            "<br><p style='font-size: 16px; text-align: left;'>以下為本次次選拔考生成績資料：</p><br>" +
-            "<table style='border-collapse: collapse; border: 2px solid black'><thead><tr>" +
-            "<th scope='col' style='border: 1px solid black'>" +
-            "准考證號碼" +
-            "</th>" +
-            "<th scope='col' style='border: 1px solid black'>" +
-            "姓名" +
-            "</th>" +
-            "<th scope='col' style='border: 1px solid black'>" +
-            "年級" +
-            "</th>" +
-            "<th scope='col' style='border: 1px solid black'>" +
-            "學校" +
-            "</th>" +
-            "<th scope='col' style='border: 1px solid black'>" +
-            "總分" +
-            "</th>" +
-            " </tr></thead>" +
+            "<br>" +
+            "<p style='" +
+            pStyle +
+            "'>以下為本次選拔考生成績資料：</p>" +
+            "<div style='" +
+            wrapperStyle +
+            "'>" +
+            "<table style='" +
+            tableStyle +
+            "'>" +
+            "<thead><tr>" +
+            "<th scope='col' style='" +
+            thStyle +
+            "'>准考證號碼</th>" +
+            "<th scope='col' style='" +
+            thStyle +
+            "'>姓名</th>" +
+            "<th scope='col' style='" +
+            thStyle +
+            "'>年級</th>" +
+            "<th scope='col' style='" +
+            thStyle +
+            "'>學校</th>" +
+            "<th scope='col' style='" +
+            thStyle +
+            " border-right: none;'>總分</th>" +
+            "</tr></thead>" +
             "<tbody>" +
-            "</tbody></table>";
+            "</tbody>" +
+            "</table>" +
+            "</div>";
 
           this.formData.subject = olympicTitle + "成績單總表";
           this.formData.content =
